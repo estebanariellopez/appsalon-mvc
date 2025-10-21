@@ -2,8 +2,9 @@
 
 namespace Controllers;
 
-use Model\adminCita;
+
 use MVC\Router;
+use Model\AdminCita;
 
 class AdminController
 {
@@ -29,10 +30,8 @@ class AdminController
         $consulta .= " ON servicios.id=citasservicios.servicioId ";
         $consulta .= " WHERE fecha = '$fecha' ";
 
-
-        $citas = adminCita::SQL($consulta);
-
-
+      
+        $citas = AdminCita::SQL($consulta);
 
         $nombre = $_SESSION['nombre'];
         $router->render('admin/index', [
